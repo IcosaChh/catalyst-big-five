@@ -33,10 +33,10 @@
 
 ## Faz 0 — Kurulum ve Python temeli (Hafta 1)
 
-- [ ] GitHub hesabı aç
-- [ ] Hugging Face hesabı aç
-- [ ] Git kimliğini ayarla (`git config --global user.name` / `user.email`)
-- [ ] GitHub'da `catalyst-big-five` adında public repo oluştur, bu klasöre bağla, ROADMAP.md'yi ilk commit olarak gönder
+- [x] GitHub hesabı aç
+- [x] Hugging Face hesabı aç
+- [x] Git kimliğini ayarla (`git config --global user.name` / `user.email`)
+- [x] GitHub'da `catalyst-big-five` adında public repo oluştur, bu klasöre bağla, ROADMAP.md'yi ilk commit olarak gönder
 - [ ] Colab'i tanı: hücre çalıştırma, GPU açma, notebook'u GitHub'a kaydetme
 - [ ] Python temeli (`00_python_basics.ipynb`): değişkenler, listeler, sözlükler, döngüler, fonksiyonlar
 - [ ] pandas temeli: CSV okuma, `head()`, `value_counts()`, sütun seçme, filtreleme
