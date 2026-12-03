@@ -1,0 +1,6 @@
+#Claude'yla organize edilen Catalyst projesi. 
+data/
+CLAUDE.local.md
+.env
+.ipynb_checkpoints/
+__pycache__/
