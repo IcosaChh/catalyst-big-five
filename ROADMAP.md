@@ -39,7 +39,7 @@
 - [x] GitHub'da `catalyst-big-five` adında public repo oluştur, bu klasöre bağla, ROADMAP.md'yi ilk commit olarak gönder
 - [x] Colab'i tanı: hücre çalıştırma, GPU açma, notebook'u GitHub'a kaydetme
 - [x] Python temeli (`00_python_basics.ipynb`): değişkenler, listeler, sözlükler, döngüler, fonksiyonlar
-- [ ] pandas temeli: CSV okuma, `head()`, `value_counts()`, sütun seçme, filtreleme
+- [x] pandas temeli: CSV okuma, `head()`, `value_counts()`, sütun seçme, filtreleme
 
 **Bitti kriteri:** Repo GitHub'da görünüyor. Colab'den repoya bir notebook kaydedebiliyorsun. Bir CSV'yi okuyup bir sütundaki değerleri sayabiliyorsun.
 
