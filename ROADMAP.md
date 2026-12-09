@@ -1,37 +1,41 @@
-# CATALYST — Metinden Big Five Kişilik Tahmini
+# CATALYST — Metinden İnsan ve Marka Kişiliği
 
 ## Proje tanımı (kesinleşmiş kararlar)
 
 | Konu | Karar |
 |---|---|
-| **Görev** | Bir metni yazan kişinin Big Five kişilik özelliklerini tahmin etmek (Dışadönüklük, Nevrotiklik, Uyumluluk, Sorumluluk, Deneyime Açıklık) |
-| **Çıktı biçimi** | Her özellik için "yüksek" olma olasılığı (5 ayrı ikili tahmin, örn. "Dışadönük: %72") |
-| **Dil** | Bu proje yalnızca İngilizce. Türkçe ayrı, sonraki bir prototip. |
-| **Metin türü** | Uzun serbest yazılar (önce), diyalog (sonra). Sosyal medya yok. |
-| **Veri** | 1) Essays (Pennebaker & King 1999, ~2.467 deneme)  2) FriendsPersona (diyalog, ~700 örnek) |
-| **Yöntem** | 3 basamaklı merdiven: Klasik (TF-IDF + lojistik regresyon) → BERT tarzı ince ayar → Açık LLM'e sıfır örnekle sorma. Üçü aynı test setinde kıyaslanır. |
-| **LLM** | Colab'de ücretsiz açık model (Qwen/Llama ailesinden güncel 7-8B instruct, 4-bit) |
-| **Ortam** | Google Colab (ücretsiz GPU) |
-| **Amaç** | Öğrenmek + portföy |
-| **Teslimatlar** | Colab notebook'ları + Hugging Face Spaces web demosu + İngilizce rapor |
-| **Notebook / rapor / demo dili** | İngilizce |
+| **Ana soru** | Metinden kişilik okunabilir mi? Önce insanlarda (Big Five), sonra markalarda (marka kişiliği). |
+| **Bölüm A** | İnsan kişiliği: Bir metni yazan kişinin Big Five özelliklerini tahmin etmek. Yöntemleri öğrenme ve kıyaslama aşaması. |
+| **Bölüm B** | Marka kişiliği: Esnaf markalarının kendi metinlerinden ("yansıtılan" kişilik) ve müşteri yorumlarından ("algılanan" kişilik) marka kişiliği çıkarmak, aradaki farkı ölçmek ve müşteri kişiliğiyle uyumuna bakmak (kendilik uyumu). |
+| **Dil** | A: İngilizce (hazır, etiketli veri var). B: Türkçe (hedef kitle esnaf). |
+| **Veri** | A: Essays (Pennebaker & King 1999, ~2.467 deneme). B: Kendi topladığımız veri seti (marka metinleri + yorumlar + topluluk anketi). |
+| **Yöntem** | 3 basamaklı merdiven: Klasik (TF-IDF + lojistik regresyon) → Transformer ince ayarı → LLM (açık model + API modeli). Hepsi aynı test setinde kıyaslanır. |
+| **Kıyas tablosu** | Doğruluk + **maliyet + gecikme + verinin nereye gittiği (KVKK)**. "Hangi yaklaşım yeterince iyi ve en ucuz?" sorusunu cevaplar. |
+| **Etiketleme (B)** | İkisi birden: Küçük, insan tarafından etiketlenmiş bir set (topluluk anketi) + LLM etiketleri. LLM'in insanlarla ne kadar uyuştuğu ölçülür. |
+| **Çatı** | Şimdi: bilgisayar topluluğu iç projesi (1-2 bölüm arkadaşıyla, Bölüm B'de katılırlar). Sonra: TÜBİTAK 2209-A / Teknofest değerlendirilir. |
+| **Ortam** | Google Colab (ücretsiz GPU). API anahtarları yalnızca `.env` dosyasında. |
+| **Amaç** | Öğrenmek + portföy + esnafa marka analizi hizmetinin ilk kanıtı |
+| **Teslimatlar** | Notebook'lar + esnaf için "marka raporu" demosu (Hugging Face Spaces) + İngilizce rapor ve Türkçe özet |
+| **Notebook / rapor dili** | İngilizce (B'nin veri ve demo metinleri Türkçe) |
 | **Dosyalar** | Bu klasör (CATALYST) + GitHub reposu |
-| **Çalışma şekli** | Kodu sen yazarsın, Claude yönlendirir. Takıldığında duruma göre ya kademeli ipucu (yön → fonksiyon → çözüm) ya da Sokratik sorular. "ipucu" / "çözüm" / "soru sor" diyerek sen seçebilirsin. |
-| **Tempo** | Haftada 5–10 saat, yaklaşık 8–9 hafta |
-| **Gerçekçi başarı beklentisi** | Özellik başına ~%55–65 doğruluk. %90 görürsen bir hata (veri sızıntısı) vardır. |
+| **Çalışma şekli** | Kodu sen yazarsın, Claude öğretir ve yönlendirir (bkz. CLAUDE.md). |
+| **Tempo** | Haftada 10–20 saat, yaklaşık 24 hafta (Aralık 2026 – Haziran 2027) |
+| **Gerçekçi başarı beklentisi** | A: özellik başına ~%55–65 doğruluk. B: küçük veriyle kesin sonuç değil, "işe yarıyor mu?" sinyali. %90 görürsen bir hata (veri sızıntısı) vardır. |
 
 ## Değişmez kurallar
 
-1. **Test seti kilitlidir.** Faz 1'de bir kez ayrılır, Faz 6'ya kadar hiçbir modeli ona göre ayarlamayız. Ayar yaparken yalnızca doğrulama (validation) seti kullanılır.
-2. **Veri GitHub'a yüklenmez.** Veri setleri araştırma amaçlı paylaşılıyor; notebook her çalıştığında veriyi kaynağından indirir. `.gitignore` buna göre ayarlanır.
-3. **Tekrarlanabilirlik.** Her notebook'ta sabit `random_seed = 42`. Aynı kod çalıştığında aynı sonuç çıkar.
-4. **Her görevden sonra commit.** Anlamlı bir mesajla ("Add TF-IDF baseline" gibi).
-5. **Her model en basit temel çizgiyle kıyaslanır:** "Hep çoğunluk sınıfını söyle" modeli. Onu geçemeyen model hiçbir şey öğrenmemiştir.
-6. **Demo klinik araç değildir.** Girilen metinler saklanmaz, sayfada açık bir uyarı bulunur.
+1. **Test seti kilitlidir.** Her bölümde bir kez ayrılır ve yalnızca o bölümün final adımında açılır. Ayar yaparken yalnızca doğrulama (validation) seti kullanılır.
+2. **Veri GitHub'a yüklenmez.** Hazır veri setleri kaynağından indirilir. Topladığımız veri (yorumlar, anket cevapları) `data/` klasöründe kalır ve asla push edilmez.
+3. **Kişisel veri en aza indirilir.** Anket için açık rıza alınır. Yorumlardaki isimler ve kişisel bilgiler silinir. Kişisel veri anonimleştirilmeden bir API'ye gönderilmez.
+4. **Veri yasal yollarla toplanır.** Platformların kullanım şartlarını ihlal eden kazıma (scraping) yapılmaz. Gerekirse veri elle ya da resmi yollarla toplanır.
+5. **Tekrarlanabilirlik.** Her notebook'ta sabit `random_seed = 42`.
+6. **Her görevden sonra commit.** Mesaj kalıbı: Fiil + ne değişti ("Add TF-IDF baseline", "Mark Phase 1 tasks as done").
+7. **Her model en basit temel çizgiyle kıyaslanır:** "Hep çoğunluk sınıfını söyle" modeli.
+8. **Demo klinik ya da kesin bir araç değildir.** Girilen metinler saklanmaz. Esnaf adları izinsiz yayınlanmaz.
 
 ---
 
-## Faz 0 — Kurulum ve Python temeli (Hafta 1)
+## Faz 0 — Kurulum ve Python temeli ✓
 
 - [x] GitHub hesabı aç
 - [x] Hugging Face hesabı aç
@@ -41,87 +45,133 @@
 - [x] Python temeli (`00_python_basics.ipynb`): değişkenler, listeler, sözlükler, döngüler, fonksiyonlar
 - [x] pandas temeli: CSV okuma, `head()`, `value_counts()`, sütun seçme, filtreleme
 
-**Bitti kriteri:** Repo GitHub'da görünüyor. Colab'den repoya bir notebook kaydedebiliyorsun. Bir CSV'yi okuyup bir sütundaki değerleri sayabiliyorsun.
+---
 
-## Faz 1 — Veriyi tanıma ve bölme (Hafta 2)
+# Bölüm A — İnsan kişiliği (İngilizce, hafta 1–7)
+
+## A1 — Veriyi tanıma ve bölme (hafta 1–2)
 
 Notebook: `01_data_exploration.ipynb`
 - [ ] Essays veri setini notebook içinde indir
 - [ ] Keşif: kaç deneme var, ortalama kaç kelime, her özellikte yüksek/düşük dengesi, özellikler arası korelasyon
 - [ ] En az 2 grafik (metin uzunluğu dağılımı, etiket dengesi)
 - [ ] Veriyi **%70 eğitim / %15 doğrulama / %15 test** olarak böl (seed 42) ve bölme indekslerini kaydet
-- [ ] Her bulgunun altına 1–2 cümle İngilizce yorum yaz
+- [ ] Etiketlerin nasıl ikiye bölündüğünü araştır ("yüksek/düşük" ayrımı ne kadar bilgi kaybettiriyor?)
 
 **Bitti kriteri:** Bölme dosyası kaydedildi, sonraki tüm notebook'lar aynı bölmeyi kullanacak.
 
-## Faz 2 — Basamak 1: Klasik model (Hafta 3)
+## A2 — Basamak 1: Klasik model (hafta 3)
 
 Notebook: `02_baseline_tfidf.ipynb`
-- [ ] Çoğunluk sınıfı temel çizgisi (her özellik için)
-- [ ] TF-IDF + lojistik regresyon, 5 özelliğin her biri için ayrı model
-- [ ] Metrikler: accuracy ve macro F1, doğrulama setinde
-- [ ] **Psikoloji kısmı:** Her özellik için en etkili 15 kelime. Bunlar literatürle tutarlı mı? (Örneğin nevrotiklikte olumsuz duygu kelimeleri bekleriz.)
+- [ ] Çoğunluk sınıfı temel çizgisi
+- [ ] TF-IDF + lojistik regresyon, 5 özellik için
+- [ ] Değerlendirme kavramları: train/validation ayrımı, accuracy, macro F1, overfitting
+- [ ] Her özellik için en etkili 15 kelime. Bunlar psikoloji literatürüyle tutarlı mı?
 
 **Bitti kriteri:** 5 özellik × 2 model sonuç tablosu ve kelime analizi yorumu.
 
-## Faz 3 — Basamak 2: Transformer ince ayarı (Hafta 4–5)
+## A3 — Basamak 2: Transformer ince ayarı (hafta 4)
 
-Notebook: `03_finetune_transformer.ipynb`
+Notebook: `03_finetune_transformer.ipynb` (tek notebook, hiperparametre avı yok)
 - [ ] Hugging Face `transformers` temelleri: tokenizer, model, Trainer
-- [ ] `distilroberta-base` üzerine **tek model, 5 çıkışlı** sınıflandırma başı (multi-label). Bu yapı, ileride duygu gibi yeni başlıklar eklemeye uygun.
-- [ ] Uzun metin sorunu: Denemeler 512 token sınırını aşabiliyor. Önce kesme (truncation), sonra parçalara bölüp ortalama alma yöntemlerini dene ve kıyasla.
-- [ ] Doğrulama setinde Faz 2 ile kıyasla
-- [ ] En iyi modeli Hugging Face Hub'a yükle (demo için gerekecek)
+- [ ] `distilroberta-base` üzerine tek model, 5 çıkışlı sınıflandırma (multi-label)
+- [ ] Uzun metinler için kesme (truncation)
+- [ ] Doğrulama setinde A2 ile kıyasla
 
-**Bitti kriteri:** Model Hub'da duruyor. Sonuç tablosuna yeni satır eklendi.
+**Bitti kriteri:** Sonuç tablosuna yeni satır eklendi.
 
-## Faz 4 — Basamak 3: LLM'e sıfır örnekle sorma (Hafta 6)
+## A4 — Basamak 3: LLM ile tahmin ve LLM'i etiketleyici olarak sınamak (hafta 5–6)
 
 Notebook: `04_llm_zero_shot.ipynb`
-- [ ] 7-8B açık bir instruct modelini Colab'de 4-bit yükle
-- [ ] Prompt tasarla: metni ver, 5 özellik için JSON formatında yüksek/düşük ve gerekçe iste
-- [ ] Çıktıyı ayrıştır, bozuk JSON'ları say ve raporla
-- [ ] En az 2 prompt varyasyonunu doğrulama setinde kıyasla
-- [ ] Gerekçeleri incele: Model doğru cevabı doğru nedenle mi veriyor?
+- [ ] Açık bir 7-8B instruct modelini Colab'de 4-bit yükle
+- [ ] Bir API modeli ekle (anahtar `.env`'de)
+- [ ] Structured output: Modelden 5 özellik için JSON cevap al, bozuk cevapları say
+- [ ] Kıyas tablosuna **maliyet, gecikme, verinin nereye gittiği** sütunlarını ekle
+- [ ] LLM'in etiketleri gerçek etiketlerle ne kadar uyuşuyor? (Bu, Bölüm B'deki LLM etiketlemesinin provası.)
 
-**Bitti kriteri:** Üç basamağın doğrulama sonuçları tek tabloda.
+**Bitti kriteri:** Üç basamağın doğrulama sonuçları, maliyet ve gecikmeyle tek tabloda.
 
-## Faz 5 — Diyalog verisine genelleme (Hafta 7)
+## A5 — Final test ve kısa vaka raporu (hafta 7)
 
-Notebook: `05_dialogue_generalization.ipynb`
-- [ ] FriendsPersona'yı indir ve keşfet
-- [ ] Essays'te eğitilmiş üç yöntemi **hiç eğitmeden** diyalogda test et. Metin türü değişince performans ne kadar düşüyor?
-- [ ] (İsteğe bağlı) Transformer'ı diyalog verisiyle de ince ayar yap
+- [ ] **Kilitli test seti ilk ve tek kez açılır.** Final sonuçlar alınır.
+- [ ] Kısa İngilizce vaka raporu (`reports_public/part_a.md`): "Metinden kişilik için hangi yaklaşım yeterince iyi ve en ucuz?" Sınırlar ve etik dahil.
 
-**Bitti kriteri:** "Alan kayması" (domain shift) sonuç tablosu ve yorumu.
+**Bitti kriteri:** Bölüm A'nın sonuç tablosu ve 1-2 sayfalık rapor GitHub'da.
 
-## Faz 6 — Final test ve demo (Hafta 8)
+---
 
-- [ ] **Kilitli test seti ilk ve tek kez açılır.** Tüm modellerin final sonuçları alınır.
-- [ ] Gradio ile demo: Metin kutusu, ardından 5 özellik için radar grafiği ve olasılıklar. Klinik olmadığını söyleyen uyarı metni. Girilen metin saklanmaz.
-- [ ] Demoyu Hugging Face Spaces'te yayınla
+# Bölüm B — Marka kişiliği (Türkçe, hafta 8–24)
 
-**Bitti kriteri:** Herkese açık demo linki çalışıyor.
+## B1 — Literatür ve araştırma tasarımı (hafta 8–9)
 
-## Faz 7 — Rapor ve portföy (Hafta 8–9)
+- [ ] Aaker (1997) marka kişiliği boyutlarını öğren. Türkçe uyarlaması var mı, araştır.
+- [ ] Kendilik uyumu kuramı (Sirgy 1982) ve kısa Big Five ölçeği (BFI-10) hakkında oku
+- [ ] Araştırma sorularını yaz:
+  - **S1:** LLM etiketleri, insanların marka kişiliği algısıyla ne kadar uyuşuyor?
+  - **S2:** Markanın yansıttığı kişilik (kendi metinleri) ile algılanan kişilik (müşteri yorumları) arasında fark var mı?
+  - **S3:** İnsanlar kendi kişiliklerine benzeyen markaları mı tercih ediyor?
+- [ ] 15–30 yerel esnaf markası seç (kafe, kuaför, butik vb.)
+- [ ] Anket ve onam formu taslağı. Üniversitede etik kurul onayı gerekip gerekmediğini öğren.
+- [ ] Topluluktan 1-2 ekip arkadaşını projeye al, görev paylaşımını yaz
 
-- [ ] İngilizce rapor (`REPORT.md` veya blog yazısı): problem, veri, 3 yöntem, sonuç tabloları, kelime analizi, alan kayması, sınırlar, etik
-- [ ] README: proje özeti, demo linki, notebook'ları Colab'de açma butonları
-- [ ] Repoyu temizle (gereksiz dosyalar, çalışmayan hücreler)
+**Bitti kriteri:** Tek sayfalık araştırma tasarımı belgesi ve marka listesi.
+
+## B2 — Veri toplama (hafta 10–13)
+
+- [ ] Her marka için kendi metinleri: menü, web sitesi, sosyal medya açıklamaları
+- [ ] Her marka için müşteri yorumları (yasal yoldan, anonimleştirilmiş)
+- [ ] Topluluk anketi: markaların kişilik puanları + katılımcının BFI-10'u + marka tercihleri
+- [ ] Veri sözlüğü: hangi sütun ne anlama geliyor
+
+**Bitti kriteri:** Temizlenmiş veri seti `data/` içinde (GitHub'a gitmeden), veri sözlüğü repoda.
+
+## B3 — İnsan ve LLM etiketleri (hafta 14–15) → S1
+
+- [ ] Anket puanlarından her marka için insan etiketi üret
+- [ ] Aynı metinleri LLM'e etiketlet
+- [ ] Uyumu ölç (korelasyon / uyum katsayısı). Kişiler arası uyum ne kadar, LLM bunun neresinde?
+
+**Bitti kriteri:** S1'e sayısal bir cevap.
+
+## B4 — Modeller ve analizler (hafta 16–18) → S2, S3
+
+- [ ] Türkçe merdiven: TF-IDF temel çizgisi, Türkçe BERT (örn. BERTurk), LLM
+- [ ] Yansıtılan ve algılanan kişilik farkı (S2)
+- [ ] Katılımcı kişiliği ile marka tercihi uyumu (S3)
+
+**Bitti kriteri:** S2 ve S3 için tablo ve grafikler.
+
+## B5 — Esnaf marka raporu demosu ve pilot (hafta 19–22)
+
+- [ ] Demo: Marka metinleri ve yorumları girilir → marka kişiliği profili, yansıtılan/algılanan farkı, öneriler
+- [ ] Hugging Face Spaces'te yayınla (uyarı metni ile)
+- [ ] 1-2 esnafla ücretsiz pilot: raporu göster, geri bildirimi yaz. "Bunun için para öder miydiniz?" sorusunu sor.
+
+**Bitti kriteri:** Çalışan demo linki ve en az bir esnafın yazılı geri bildirimi.
+
+## B6 — Rapor ve portföy (hafta 23–24)
+
+- [ ] İngilizce rapor + Türkçe özet: yöntem, S1–S3 sonuçları, sınırlar, etik
+- [ ] README: proje özeti, demo linki, notebook'lar
+- [ ] TÜBİTAK 2209-A (çağrı tahminen Ekim–Kasım 2027) / Teknofest için uygunluğu değerlendir
 
 **Bitti kriteri:** README'yi okuyan biri 2 dakikada projeyi anlıyor ve demoyu deneyebiliyor.
 
 ---
 
-## Sonraki projeler (kapsam dışı, şimdilik dokunma)
+## Kapsam dışı (şimdilik dokunma)
 
-- Türkçe prototip (veri bulunduğunda / toplandığında)
-- Aynı modele duygu başlığı ekleme (multi-task)
-- Depresyon/anksiyete: veri sözleşmesi ve etik çerçeve gerektirir
+- Görsel kimlik analizi (logo, renk): bilgisayarlı görü gerektirir, Bölüm B'den sonra
+- Marka sesi / içerik üretimi
+- Psikoloji + sensör / IoT projesi (ayrı yürüyecek)
+- Edge AI ve PCB (ayrı, sonraki girişim)
+- FriendsPersona diyalog genellemesi (çıkarıldı)
 
 ## Kaynaklar
 
 - Essays: Pennebaker, J. W., & King, L. A. (1999). *Linguistic styles: Language use as an individual difference.* JPSP.
-- FriendsPersona: Jiang, Zhang & Choi (2020), AAAI. `emorynlp/personality-detection` (GitHub)
+- Aaker, J. L. (1997). *Dimensions of brand personality.* Journal of Marketing Research.
+- Sirgy, M. J. (1982). *Self-concept in consumer behavior: A critical review.* Journal of Consumer Research.
+- Rammstedt, B., & John, O. P. (2007). *Measuring personality in one minute or less: A 10-item short version of the Big Five Inventory.* Journal of Research in Personality.
 - Hugging Face NLP Course (ücretsiz): huggingface.co/learn
-- Wilson & Collins (2019), *Ten simple rules for the computational modeling of behavioral data*, eLife
+- Chip Huyen (2025). *AI Engineering.* O'Reilly.
