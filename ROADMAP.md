@@ -1,5 +1,9 @@
 # CATALYST — Metinden İnsan ve Marka Kişiliği
 
+> **Kapsam (tek cümle):** Haziran 2027'ye kadar, esnaf markalarının kişiliğini Türkçe metinlerden ölçen ve 1-2 esnafla denenmiş bir araştırma prototipi.
+>
+> Bu cümleye hizmet etmeyen her şey bekler ve [IDEAS.md](IDEAS.md)'ye yazılır.
+
 ## Proje tanımı (kesinleşmiş kararlar)
 
 | Konu | Karar |
@@ -32,6 +36,8 @@
 6. **Her görevden sonra commit.** Mesaj kalıbı: Fiil + ne değişti ("Add TF-IDF baseline", "Mark Phase 1 tasks as done").
 7. **Her model en basit temel çizgiyle kıyaslanır:** "Hep çoğunluk sınıfını söyle" modeli.
 8. **Demo klinik ya da kesin bir araç değildir.** Girilen metinler saklanmaz. Esnaf adları izinsiz yayınlanmaz.
+9. **Aynı anda tek aktif proje.** Yeni fikirler silinmez, ama üzerinde çalışılmaz. [IDEAS.md](IDEAS.md)'ye yazılır ve yalnızca bir bölüm bittiğinde gözden geçirilir.
+10. **Haftalık kapsam kontrolü.** Her Pazar 10 dakika: "Bu hafta tek cümlelik kapsama hizmet etmeyen ne yaptım?" Cevap iki hafta üst üste "çok şey" ise kapsam kayıyor demektir.
 
 ---
 
@@ -109,8 +115,8 @@ Notebook: `04_llm_zero_shot.ipynb`
 - [ ] Araştırma sorularını yaz:
   - **S1:** LLM etiketleri, insanların marka kişiliği algısıyla ne kadar uyuşuyor?
   - **S2:** Markanın yansıttığı kişilik (kendi metinleri) ile algılanan kişilik (müşteri yorumları) arasında fark var mı?
-  - **S3:** İnsanlar kendi kişiliklerine benzeyen markaları mı tercih ediyor?
-- [ ] 15–30 yerel esnaf markası seç (kafe, kuaför, butik vb.)
+  - **S3 (isteğe bağlı):** İnsanlar kendi kişiliklerine benzeyen markaları mı tercih ediyor? S1 ve S2 bitmeden başlanmaz.
+- [ ] **10** yerel esnaf markası seç (kafe, kuaför, butik vb.). Gerekirse B4'ten sonra artır.
 - [ ] Anket ve onam formu taslağı. Üniversitede etik kurul onayı gerekip gerekmediğini öğren.
 - [ ] Topluluktan 1-2 ekip arkadaşını projeye al, görev paylaşımını yaz
 
@@ -137,9 +143,9 @@ Notebook: `04_llm_zero_shot.ipynb`
 
 - [ ] Türkçe merdiven: TF-IDF temel çizgisi, Türkçe BERT (örn. BERTurk), LLM
 - [ ] Yansıtılan ve algılanan kişilik farkı (S2)
-- [ ] Katılımcı kişiliği ile marka tercihi uyumu (S3)
+- [ ] (İsteğe bağlı) Katılımcı kişiliği ile marka tercihi uyumu (S3)
 
-**Bitti kriteri:** S2 ve S3 için tablo ve grafikler.
+**Bitti kriteri:** S2 için tablo ve grafikler. S3 yapıldıysa onun için de.
 
 ## B5 — Esnaf marka raporu demosu ve pilot (hafta 19–22)
 
@@ -159,13 +165,9 @@ Notebook: `04_llm_zero_shot.ipynb`
 
 ---
 
-## Kapsam dışı (şimdilik dokunma)
+## Kapsam dışı
 
-- Görsel kimlik analizi (logo, renk): bilgisayarlı görü gerektirir, Bölüm B'den sonra
-- Marka sesi / içerik üretimi
-- Psikoloji + sensör / IoT projesi (ayrı yürüyecek)
-- Edge AI ve PCB (ayrı, sonraki girişim)
-- FriendsPersona diyalog genellemesi (çıkarıldı)
+Bekleyen fikirlerin tamamı [IDEAS.md](IDEAS.md)'de. FriendsPersona diyalog genellemesi plandan çıkarıldı.
 
 ## Kaynaklar
 
