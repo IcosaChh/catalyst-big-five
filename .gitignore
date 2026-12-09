@@ -4,3 +4,6 @@ CLAUDE.local.md
 .env
 .ipynb_checkpoints/
 __pycache__/
+# Kişisel şirket planı araştırması: GitHub'a gitmesin
+research_notes/
+reports/
