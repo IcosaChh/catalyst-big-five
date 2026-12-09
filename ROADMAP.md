@@ -41,6 +41,27 @@
 
 ---
 
+## Faz saatleri (pesimist tahmin)
+
+| Faz | Pesimist saat | Min. oturum | Max bölme | Not |
+|---|---|---|---|---|
+| **A1** Veri keşfi ve bölme | 18 | 1,5 sa | 12 | |
+| **A2** Klasik model | 20 | 1,5 sa | 13 | |
+| **A3** Transformer | 26 | 2 sa | 13 | Eğitim çalıştırmaları uzun sürer |
+| **A4** LLM | 28 | 2 sa | 14 | 4-bit model yüklemek yavaş |
+| **A5** Final test + rapor | 14 | 1 sa | 13 | Final test **tek oturumda**, en az 2 saat |
+| **Bölüm A toplam** | **106** | | | |
+| **B1** Literatür ve tasarım | 26 | 45 dk | 34 | Çoğu okuma ve yazma |
+| **B2** Veri toplama | 44 | 45 dk | 58 | En bölünebilir faz |
+| **B3** İnsan ve LLM etiketleri | 20 | 1,5 sa | 13 | |
+| **B4** Modeller ve analizler | 34 (+10 S3) | 2 sa | 17 (+5) | S3 isteğe bağlı |
+| **B5** Demo + pilot | 34 | 1,5 sa | ~20 | Esnaf görüşmesi başına **2–3 saatlik tek blok** |
+| **B6** Rapor ve portföy | 22 | 1 sa | 22 | |
+| **Bölüm B toplam** | **180 (+10)** | | | |
+| **Genel toplam** | **286 (+10)** | | | |
+
+---
+
 ## Faz 0 — Kurulum ve Python temeli ✓
 
 - [x] GitHub hesabı aç
