@@ -1,111 +1,62 @@
 # CATALYST — Metinden İnsan ve Marka Kişiliği
 
+> **Şu an:** H1 (10–20 Ara) — A1: Essays veri setini indir ve keşfe başla.
+>
+> Takvim, tempo ve faz saatleri: [SCHEDULE.md](SCHEDULE.md)
+
 > **Kapsam (tek cümle):** Haziran 2027'ye kadar, esnaf markalarının kişiliğini Türkçe metinlerden ölçen ve 1-2 esnafla denenmiş bir araştırma prototipi.
 >
-> Bu cümleye hizmet etmeyen her şey bekler ve [IDEAS.md](IDEAS.md)'ye yazılır.
->
-> Derinlik hattı kapsam kontrolünden muaftır: Kapsamdaki işi *anlamak* için yapılır.
+> Bu cümleye hizmet etmeyen her şey bekler ve [IDEAS.md](IDEAS.md)'ye yazılır. Derinlik hattı bu kontrolden muaftır: Kapsamdaki işi *anlamak* için yapılır.
 
-## Proje tanımı (kesinleşmiş kararlar)
+## Proje tanımı
 
 | Konu | Karar |
 |---|---|
-| **Ana soru** | Metinden kişilik okunabilir mi? Önce insanlarda (Big Five), sonra markalarda (marka kişiliği). |
+| **Ana soru ve amaç** | Metinden kişilik okunabilir mi? Önce insanlarda, sonra markalarda. Amaç: öğrenmek + portföy + esnafa marka analizi hizmetinin ilk kanıtı. |
 | **Bölüm A** | İnsan kişiliği: Bir metni yazan kişinin Big Five özelliklerini tahmin etmek. Yöntemleri öğrenme ve kıyaslama aşaması. |
-| **Bölüm B** | Marka kişiliği: Esnaf markalarının kendi metinlerinden ("yansıtılan" kişilik) ve müşteri yorumlarından ("algılanan" kişilik) marka kişiliği çıkarmak, aradaki farkı ölçmek ve müşteri kişiliğiyle uyumuna bakmak (kendilik uyumu). |
-| **Kariyer hedefi** | "T-şekli" profil: ML Engineer alanında **derin**, AI Engineer alanında **orta** seviye. Uzun vadede model eğitmek ve LLM'lerin içini anlamak. Bootcamp yok, her şey bu proje ve Claude ile öğrenilir. |
-| **Derinlik hattı** | Her fazda kullanılan kavram önce sıfırdan (NumPy ile ya da elle) yazılır, sonra kütüphaneyle karşılaştırılır. Ayrı bir proje değil, fazların içinde ilerler. |
-| **Dil** | A: İngilizce (hazır, etiketli veri var). B: Türkçe (hedef kitle esnaf). |
-| **Veri** | A: Essays (Pennebaker & King 1999, ~2.467 deneme). B: Kendi topladığımız veri seti (marka metinleri + yorumlar + topluluk anketi), SQLite veritabanında. |
-| **Yöntem** | 3 basamaklı merdiven: Klasik (TF-IDF + lojistik regresyon) → Transformer ince ayarı → LLM (açık model + API modeli). Hepsi aynı test setinde kıyaslanır. |
-| **Kıyas tablosu** | Doğruluk + **maliyet + gecikme + verinin nereye gittiği (KVKK)**. "Hangi yaklaşım yeterince iyi ve en ucuz?" sorusunu cevaplar. |
-| **Etiketleme (B)** | İkisi birden: Küçük, insan tarafından etiketlenmiş bir set (topluluk anketi) + LLM etiketleri. LLM'in insanlarla ne kadar uyuştuğu ölçülür. |
-| **Çatı** | Şimdi: bilgisayar topluluğu iç projesi. Sonra: TÜBİTAK 2209-A / Teknofest değerlendirilir. |
-| **Görev paylaşımı (B)** | Sen ML tarafını üstlenirsin. Veri toplama, anket ve esnafla iletişim ekip arkadaşlarına geçer (bkz. B1'deki tablo). |
-| **Ortam** | Google Colab (ücretsiz GPU). API anahtarları yalnızca `.env` dosyasında. |
-| **Amaç** | Öğrenmek + portföy + esnafa marka analizi hizmetinin ilk kanıtı |
-| **Teslimatlar** | Notebook'lar + esnaf için "marka raporu" demosu (FastAPI + Docker, Hugging Face Spaces) + İngilizce rapor ve Türkçe özet |
-| **Notebook / rapor dili** | İngilizce (B'nin veri ve demo metinleri Türkçe) |
-| **Dosyalar** | Bu klasör (CATALYST) + GitHub reposu |
-| **Çalışma şekli** | Kodu sen yazarsın, Claude öğretir ve yönlendirir (bkz. CLAUDE.md). |
-| **Tempo** | Haftada 15–20 saat ile başla (proje ~12 sa + derinlik ~4–5 sa). 4 hafta aksatmadan giderse artır. 30 saate kadar çıkılabilir, ama sürdürülebilirlik önce gelir. |
-| **Gerçekçi başarı beklentisi** | A: özellik başına ~%55–65 doğruluk. B: küçük veriyle kesin sonuç değil, "işe yarıyor mu?" sinyali. %90 görürsen bir hata (veri sızıntısı) vardır. |
+| **Bölüm B** | Marka kişiliği: Esnafın kendi metinlerinden ("yansıtılan") ve müşteri yorumlarından ("algılanan") marka kişiliği çıkarmak, farkı ölçmek. Etiketler: topluluk anketi (insan) + LLM. |
+| **Kariyer hedefi** | "T-şekli": ML Engineer alanında **derin**, AI Engineer alanında **orta**. Uzun vadede model eğitmek ve LLM'lerin içini anlamak. Bootcamp yok. |
+| **Dil** | A: İngilizce. B: Türkçe. Notebook'lar ve rapor İngilizce. |
+| **Veri** | A: Essays (Pennebaker & King 1999, ~2.467 deneme). B: Kendi topladığımız veri (marka metinleri + yorumlar + anket), SQLite'ta. |
+| **Yöntem** | Merdiven: TF-IDF + lojistik regresyon → Transformer ince ayarı → LLM (açık model + API). Kıyas tablosu: doğruluk + maliyet + gecikme + verinin nereye gittiği (KVKK). |
+| **Teslimatlar** | Notebook'lar + esnaf "marka raporu" demosu (FastAPI + Docker, Hugging Face Spaces) + İngilizce rapor ve Türkçe özet |
+| **Çalışma şekli** | Kodu sen yazarsın, Claude öğretir (bkz. CLAUDE.md). Colab, API anahtarları yalnızca `.env`'de. Topluluk iç projesi. Bölüm B'de görev paylaşımı için bkz. B1. |
+| **Başarı beklentisi** | A: özellik başına ~%55–65 doğruluk. B: kesin sonuç değil, "işe yarıyor mu?" sinyali. %90 görürsen veri sızıntısı vardır. |
 
 ## Değişmez kurallar
 
 1. **Test seti kilitlidir.** Her bölümde bir kez ayrılır ve yalnızca o bölümün final adımında açılır. Ayar yaparken yalnızca doğrulama (validation) seti kullanılır.
-2. **Veri GitHub'a yüklenmez.** Hazır veri setleri kaynağından indirilir. Topladığımız veri (yorumlar, anket cevapları) `data/` klasöründe kalır ve asla push edilmez.
+2. **Veri GitHub'a yüklenmez.** Hazır veri setleri kaynağından indirilir. Topladığımız veri `data/` klasöründe kalır ve asla push edilmez.
 3. **Kişisel veri en aza indirilir.** Anket için açık rıza alınır. Yorumlardaki isimler ve kişisel bilgiler silinir. Kişisel veri anonimleştirilmeden bir API'ye gönderilmez.
-4. **Veri yasal yollarla toplanır.** Platformların kullanım şartlarını ihlal eden kazıma (scraping) yapılmaz. Gerekirse veri elle ya da resmi yollarla toplanır.
+4. **Veri yasal yollarla toplanır.** Kullanım şartlarını ihlal eden kazıma (scraping) yapılmaz.
 5. **Tekrarlanabilirlik.** Her notebook'ta sabit `random_seed = 42`.
-6. **Her görevden sonra commit.** Mesaj kalıbı: Fiil + ne değişti ("Add TF-IDF baseline", "Mark Phase 1 tasks as done").
+6. **Her görevden sonra commit.** Mesaj kalıbı: Fiil + ne değişti ("Add TF-IDF baseline").
 7. **Her model en basit temel çizgiyle kıyaslanır:** "Hep çoğunluk sınıfını söyle" modeli.
 8. **Demo klinik ya da kesin bir araç değildir.** Girilen metinler saklanmaz. Esnaf adları izinsiz yayınlanmaz.
-9. **Aynı anda tek aktif proje.** Yeni fikirler silinmez, ama üzerinde çalışılmaz. [IDEAS.md](IDEAS.md)'ye yazılır ve yalnızca bir bölüm bittiğinde gözden geçirilir.
-10. **Haftalık kapsam kontrolü.** Her Pazar 10 dakika: "Bu hafta tek cümlelik kapsama hizmet etmeyen ne yaptım?" Cevap iki hafta üst üste "çok şey" ise kapsam kayıyor demektir. Derinlik hattı işleri "kapsam dışı iş" sayılmaz.
-11. **Final haftaları hafiftir.** Modül finalleri Ocak'ın 2. haftası ve Haziran'ın 2. haftası. Final haftası ve ondan önceki hafta yeni faza başlanmaz, yalnızca matematik okuması ve küçük tekrarlar yapılır. Kilitli testin açılması ve esnaf görüşmeleri bu haftalara konmaz.
-
----
+9. **Aynı anda tek aktif proje.** Yeni fikirler [IDEAS.md](IDEAS.md)'ye yazılır ve yalnızca bir bölüm bittiğinde gözden geçirilir.
+10. **Haftalık kapsam kontrolü.** Her Pazar 10 dakika: "Bu hafta kapsama hizmet etmeyen ne yaptım?" İki hafta üst üste "çok şey" ise kapsam kayıyor. Derinlik işleri bu sayıma girmez.
+11. **Final haftaları hafiftir.** Final haftası ve ondan önceki hafta yeni faza başlanmaz, kilitli test açılmaz, esnaf görüşmesi yapılmaz. Yalnızca matematik okuması ve küçük tekrarlar.
 
 ## Derinlik hattı
 
-Ana fikir: **Önce kavramı sıfırdan (NumPy ile ya da elle) yaz, sonra kütüphaneyle karşılaştır.** Derinlik hattı ayrı bir proje değil. Her fazın görev listesine **"Derinlik:"** önekiyle, o fazda ihtiyaç duyulduğu anda giriyor. Bu yüzden 9. kuralı (tek aktif proje) bozmuyor.
+Her fazda kullanılan kavram önce sıfırdan (NumPy ile ya da elle) yazılır, sonra kütüphaneyle karşılaştırılır. Ayrı bir proje değil: Fazların görev listesinde **"Derinlik:"** önekiyle yer alır.
 
-| Faz | Derinlik konusu |
-|---|---|
-| A1 | NumPy temeli; istatistikleri formülünden hesaplamak |
-| A2 | Türev, zincir kuralı, matris çarpımı; lojistik regresyonu sıfırdan yazmak |
-| A3 | PyTorch temeli; eğitim döngüsünü elle yazmak; attention |
-| A4 | Embedding ve kosinüs benzerliği |
-| B2 | SQLite ve SQL (`JOIN`, `GROUP BY`, window function) |
-| B4 | Kodu `src/` modüllerine taşımak, `pytest`, deney takibi |
-| B5 | FastAPI, Docker |
-
-**Sürekli: Matematik okuması.** Hafif haftalarda ve fazlar arasında:
-- 3Blue1Brown, *Essence of Linear Algebra* ve *Essence of Calculus* video serileri
-- Gerektikçe *Mathematics for Machine Learning* (Deisenroth ve ark., ücretsiz) kitabından ilgili bölümler
-
----
-
-## Faz saatleri (pesimist tahmin)
-
-**Proje** sütunu yalnızca senin saatlerin. Bölüm B'de ekip arkadaşlarının üstlendiği işler düşüldü. **Derinlik** sütunu derinlik hattının ek saatleri. **Max bölme** iki sütunun toplamına göre hesaplandı. Sayılar kaba tahmin, birlikte netleştireceğiz.
-
-| Faz | Proje | Derinlik | Toplam | Min. oturum | Max bölme | Not |
-|---|---|---|---|---|---|---|
-| **A1** Veri keşfi ve bölme | 18 | +6 | 24 | 1,5 sa | 16 | |
-| **A2** Klasik model | 20 | +14 | 34 | 1,5 sa | 22 | En önemli derinlik eklemesi |
-| **A3** Transformer | 26 | +22 | 48 | 2 sa | 24 | Eğitim çalıştırmaları uzun sürer |
-| **A4** LLM | 28 | +4 | 32 | 2 sa | 16 | 4-bit model yüklemek yavaş |
-| **A5** Final test + rapor | 14 | — | 14 | 1 sa | 13 | Final test **tek oturumda**, en az 2 saat |
-| **Bölüm A toplam** | **106** | **+46** | **152** | | | |
-| **B1** Literatür ve tasarım | 16 | — | 16 | 45 dk | 21 | Anket, etik kurul ve esnaf teması ekipte |
-| **B2** Veri toplama | 20 | +8 | 28 | 1 sa | 28 | Senin payın: şema, veri sözlüğü, temizleme |
-| **B3** İnsan ve LLM etiketleri | 16 | — | 16 | 1,5 sa | 10 | Anket puanlarını ekip derler |
-| **B4** Modeller ve analizler | 34 (+10 S3) | +12 | 46 (+10) | 2 sa | 23 (+5) | S3 isteğe bağlı |
-| **B5** Demo + pilot | 24 | +14 | 38 | 1,5 sa | 25 | Pilotu ekip yürütür, sen en az bir görüşmeye katılırsın (2–3 saatlik tek blok) |
-| **B6** Rapor ve portföy | 18 | — | 18 | 1 sa | 18 | Türkçe özet ekipte |
-| **Bölüm B toplam** | **128 (+10)** | **+34** | **162 (+10)** | | | |
-| **Matematik okuması** | — | +20 | 20 | 45 dk | 26 | Sürekli, hafif haftalarda |
-| **Genel toplam** | **234 (+10)** | **+100** | **334 (+10)** | | | |
+**Sürekli: Matematik okuması** (hafif haftalarda ve fazlar arasında):
+- 3Blue1Brown, *Essence of Linear Algebra* ve *Essence of Calculus*
+- *Mathematics for Machine Learning* (Deisenroth ve ark., ücretsiz): gerektikçe ilgili bölümler
+- Olasılık ve istatistik: rastgele değişkenler, dağılımlar, Bayes teoremi, çıkarımsal istatistiğe giriş
 
 ---
 
 ## Faz 0 — Kurulum ve Python temeli ✓
 
-- [x] GitHub hesabı aç
-- [x] Hugging Face hesabı aç
-- [x] Git kimliğini ayarla (`git config --global user.name` / `user.email`)
-- [x] GitHub'da `catalyst-big-five` adında public repo oluştur, bu klasöre bağla, ROADMAP.md'yi ilk commit olarak gönder
-- [x] Colab'i tanı: hücre çalıştırma, GPU açma, notebook'u GitHub'a kaydetme
-- [x] Python temeli (`00_python_basics.ipynb`): değişkenler, listeler, sözlükler, döngüler, fonksiyonlar
-- [x] pandas temeli: CSV okuma, `head()`, `value_counts()`, sütun seçme, filtreleme
+Git ve GitHub, Hugging Face hesabı, Colab, Python temeli (`00_python_basics.ipynb`), pandas temeli.
 
 ---
 
-# Bölüm A — İnsan kişiliği (İngilizce, hafta 1–8)
+# Bölüm A — İnsan kişiliği (İngilizce)
 
-## A1 — Veriyi tanıma ve bölme (hafta 1–2)
+## A1 — Veriyi tanıma ve bölme
 
 Notebook: `01_data_exploration.ipynb`
 - [ ] Essays veri setini notebook içinde indir
@@ -118,7 +69,7 @@ Notebook: `01_data_exploration.ipynb`
 
 **Bitti kriteri:** Bölme dosyası kaydedildi, sonraki tüm notebook'lar aynı bölmeyi kullanacak.
 
-## A2 — Basamak 1: Klasik model (hafta 3)
+## A2 — Basamak 1: Klasik model
 
 Notebook: `02_baseline_tfidf.ipynb`
 - [ ] Çoğunluk sınıfı temel çizgisi
@@ -128,12 +79,19 @@ Notebook: `02_baseline_tfidf.ipynb`
 - [ ] Derinlik (matematik): Türev, zincir kuralı, vektör ve matris çarpımı. Yalnızca lojistik regresyonu anlamaya yetecek kadar
 - [ ] Derinlik: **Lojistik regresyonu NumPy ile sıfırdan yaz.** Sigmoid, log-loss, gradyan, gradient descent döngüsü. Tek bir Big Five özelliği için yeterli
 - [ ] Derinlik: Kendi modelinin sonucunu scikit-learn'ün `LogisticRegression` sonucuyla karşılaştır. Fark varsa nedenini açıkla (düzenlileştirme, optimizasyon yöntemi)
+- [ ] Derinlik: Kendi modeline L1 ve L2 düzenlileştirme (Lasso/Ridge) ekle, katsayılara etkisini gözlemle
+- [ ] Değerlendirmeyi genişlet: confusion matrix, precision/recall, ROC-AUC
+- [ ] K-fold cross validation ile sonuçların ne kadar kararlı olduğunu ölç
+- [ ] Ön işleme: feature scaling; stemming ve lemmatization'ın TF-IDF sonucuna etkisini karşılaştır
+- [ ] PCA ile TF-IDF vektörlerini 2 boyuta indirip görselleştir
+- [ ] (İsteğe bağlı) scikit-learn ile bir ağaç modeli (random forest veya gradient boosting) ekle ve lojistik regresyonla kıyasla
 
-**Bitti kriteri:** 5 özellik × 2 model sonuç tablosu ve kelime analizi yorumu. Sıfırdan yazılan model scikit-learn ile kıyaslandı ve fark açıklandı.
+**Bitti kriteri:** 5 özellik × 2 model sonuç tablosu (confusion matrix, ROC-AUC ve K-fold sonuçlarıyla) ve kelime analizi yorumu. Sıfırdan yazılan model scikit-learn ile kıyaslandı ve fark açıklandı.
 
-## A3 — Basamak 2: Transformer ince ayarı (hafta 4–5)
+## A3 — Basamak 2: Transformer ince ayarı
 
 Notebook: `03_finetune_transformer.ipynb` (tek notebook, hiperparametre avı yok)
+- [ ] Derinlik (ön koşul): Nesne yönelimli programlama (OOP) temeli. Sınıf, `__init__`, metot, kalıtım. PyTorch'taki `nn.Module` bir sınıf olduğu için gerekli
 - [ ] Derinlik: PyTorch temeli. Tensor, `autograd`, `nn.Module`, optimizer
 - [ ] Derinlik: Küçük bir sinir ağını **eğitim döngüsünü elle yazarak** eğit (`Trainer` kullanmadan). İleri geçiş, kayıp, `backward()`, `step()`, `zero_grad()`. A2'deki TF-IDF vektörleri girdi olarak kullanılabilir
 - [ ] Derinlik: Attention kavramı. Basit bir benzetmeyle anlat, küçük bir attention hesabını NumPy ile yap
@@ -145,7 +103,7 @@ Notebook: `03_finetune_transformer.ipynb` (tek notebook, hiperparametre avı yok
 
 **Bitti kriteri:** Sonuç tablosuna yeni satır eklendi. `Trainer` ile elle yazılan döngü arasındaki fark açıklanabiliyor.
 
-## A4 — Basamak 3: LLM ile tahmin ve LLM'i etiketleyici olarak sınamak (hafta 6–7)
+## A4 — Basamak 3: LLM ile tahmin ve LLM'i etiketleyici olarak sınamak
 
 Notebook: `04_llm_zero_shot.ipynb`
 - [ ] Açık bir 7-8B instruct modelini Colab'de 4-bit yükle
@@ -157,7 +115,7 @@ Notebook: `04_llm_zero_shot.ipynb`
 
 **Bitti kriteri:** Üç basamağın doğrulama sonuçları, maliyet ve gecikmeyle tek tabloda.
 
-## A5 — Final test ve kısa vaka raporu (hafta 8)
+## A5 — Final test ve kısa vaka raporu
 
 - [ ] **Kilitli test seti ilk ve tek kez açılır.** Final sonuçlar alınır.
 - [ ] Kısa İngilizce vaka raporu (`reports_public/part_a.md`): "Metinden kişilik için hangi yaklaşım yeterince iyi ve en ucuz?" Sınırlar ve etik dahil.
@@ -166,9 +124,9 @@ Notebook: `04_llm_zero_shot.ipynb`
 
 ---
 
-# Bölüm B — Marka kişiliği (Türkçe, hafta 9–23, B6 Haziran finalinden sonra)
+# Bölüm B — Marka kişiliği (Türkçe)
 
-## B1 — Literatür ve araştırma tasarımı (hafta 9–10)
+## B1 — Literatür ve araştırma tasarımı
 
 - [ ] Aaker (1997) marka kişiliği boyutlarını öğren. Türkçe uyarlaması var mı, araştır.
 - [ ] Kendilik uyumu kuramı (Sirgy 1982) ve kısa Big Five ölçeği (BFI-10) hakkında oku
@@ -194,7 +152,7 @@ Notebook: `04_llm_zero_shot.ipynb`
 
 **Bitti kriteri:** Tek sayfalık araştırma tasarımı belgesi, marka listesi ve yazılı görev paylaşımı.
 
-## B2 — Veri toplama (hafta 11–14)
+## B2 — Veri toplama
 
 - [ ] Her marka için kendi metinleri: menü, web sitesi, sosyal medya açıklamaları
 - [ ] Her marka için müşteri yorumları (yasal yoldan, anonimleştirilmiş)
@@ -205,7 +163,7 @@ Notebook: `04_llm_zero_shot.ipynb`
 
 **Bitti kriteri:** Temizlenmiş veri `data/` içindeki SQLite veritabanında (GitHub'a gitmeden), veri sözlüğü repoda.
 
-## B3 — İnsan ve LLM etiketleri (hafta 15–16) → S1
+## B3 — İnsan ve LLM etiketleri → S1
 
 - [ ] Anket puanlarından her marka için insan etiketi üret
 - [ ] Aynı metinleri LLM'e etiketlet
@@ -213,7 +171,7 @@ Notebook: `04_llm_zero_shot.ipynb`
 
 **Bitti kriteri:** S1'e sayısal bir cevap.
 
-## B4 — Modeller ve analizler (hafta 17–19) → S2, S3
+## B4 — Modeller ve analizler → S2, S3
 
 - [ ] Türkçe merdiven: TF-IDF temel çizgisi, Türkçe BERT (örn. BERTurk), LLM
 - [ ] Yansıtılan ve algılanan kişilik farkı (S2)
@@ -224,7 +182,7 @@ Notebook: `04_llm_zero_shot.ipynb`
 
 **Bitti kriteri:** S2 için tablo ve grafikler. S3 yapıldıysa onun için de.
 
-## B5 — Esnaf marka raporu demosu ve pilot (hafta 20–23)
+## B5 — Esnaf marka raporu demosu ve pilot
 
 - [ ] Demo: Marka metinleri ve yorumları girilir → marka kişiliği profili, yansıtılan/algılanan farkı, öneriler
 - [ ] Derinlik: Model çıkarımını bir **FastAPI** uç noktası olarak yaz
@@ -233,7 +191,7 @@ Notebook: `04_llm_zero_shot.ipynb`
 
 **Bitti kriteri:** Çalışan demo linki ve en az bir esnafın yazılı geri bildirimi.
 
-## B6 — Rapor ve portföy (Haziran finalinden sonra)
+## B6 — Rapor ve portföy
 
 - [ ] İngilizce rapor + Türkçe özet: yöntem, S1–S3 sonuçları, sınırlar, etik
 - [ ] README: proje özeti, demo linki, notebook'lar
@@ -243,17 +201,13 @@ Notebook: `04_llm_zero_shot.ipynb`
 
 ---
 
-## Takvim notu
-
-1. haftanın başlangıç tarihi henüz belli değil. Belli olunca haftalar takvime yerleştirilir. Plan Aralık ortasında başlarsa Ocak finali A3'e denk gelir. A3 en zor faz olduğu için kaydırılır, bu da planın sonunu ~2 hafta ileri iter. Bu yüzden B6 Haziran finalinden sonraya alındı.
-
 ## Kapsam dışı
 
 Bekleyen fikirlerin tamamı [IDEAS.md](IDEAS.md)'de. FriendsPersona diyalog genellemesi plandan çıkarıldı.
 
 ## Kaynaklar
 
-- Essays: Pennebaker, J. W., & King, L. A. (1999). *Linguistic styles: Language use as an individual difference.* JPSP.
+- Pennebaker, J. W., & King, L. A. (1999). *Linguistic styles: Language use as an individual difference.* JPSP. (Essays)
 - Aaker, J. L. (1997). *Dimensions of brand personality.* Journal of Marketing Research.
 - Sirgy, M. J. (1982). *Self-concept in consumer behavior: A critical review.* Journal of Consumer Research.
 - Rammstedt, B., & John, O. P. (2007). *Measuring personality in one minute or less: A 10-item short version of the Big Five Inventory.* Journal of Research in Personality.
@@ -263,3 +217,4 @@ Bekleyen fikirlerin tamamı [IDEAS.md](IDEAS.md)'de. FriendsPersona diyalog gene
 - Deisenroth, Faisal & Ong (2020). *Mathematics for Machine Learning.* Cambridge University Press (ücretsiz PDF)
 - PyTorch resmi eğitimleri: pytorch.org/tutorials
 - Andrej Karpathy, *Neural Networks: Zero to Hero* (YouTube)
+- roadmap.sh/machine-learning: ayrı bir hat olarak değil, kontrol listesi olarak. İşe yarayan konular fazlara eklendi, kalanı IDEAS.md'de.
