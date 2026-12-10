@@ -2,7 +2,7 @@
 
 > **Şu an:** H1 (10–20 Ara) — A1: Essays veri setini indir ve keşfe başla.
 >
-> Takvim, tempo ve faz saatleri: [SCHEDULE.md](SCHEDULE.md)
+> Takvim, tempo ve faz saatleri: [SCHEDULE.md](SCHEDULE.md) (yerel, repoda bulunmuyor)
 
 > **Kapsam (tek cümle):** Haziran 2027'ye kadar, esnaf markalarının kişiliğini Türkçe metinlerden ölçen ve 1-2 esnafla denenmiş bir araştırma prototipi.
 >
