@@ -1,6 +1,6 @@
 # CATALYST — Metinden İnsan ve Marka Kişiliği
 
-> **Şu an:** H1 (10–20 Ara) — A1: Essays veri setini indir ve keşfe başla.
+> **Şu an:** A2 — Klasik model: çoğunluk temel çizgisi ve TF-IDF _(A1deki bazı derinliklere ayrıyeten çalışılacak)_
 >
 > Takvim, tempo ve faz saatleri: [SCHEDULE.md](SCHEDULE.md) (yerel, repoda bulunmuyor)
 
@@ -59,13 +59,13 @@ Git ve GitHub, Hugging Face hesabı, Colab, Python temeli (`00_python_basics.ipy
 ## A1 — Veriyi tanıma ve bölme
 
 Notebook: `01_data_exploration.ipynb`
-- [ ] Essays veri setini notebook içinde indir
-- [ ] Keşif: kaç deneme var, ortalama kaç kelime, her özellikte yüksek/düşük dengesi, özellikler arası korelasyon
-- [ ] En az 2 grafik (metin uzunluğu dağılımı, etiket dengesi)
-- [ ] Veriyi **%70 eğitim / %15 doğrulama / %15 test** olarak böl (seed 42) ve bölme indekslerini kaydet
-- [ ] Etiketlerin nasıl ikiye bölündüğünü araştır ("yüksek/düşük" ayrımı ne kadar bilgi kaybettiriyor?)
-- [ ] Derinlik: NumPy temeli. Dizi oluşturma, şekil (shape), vektör işlemleri, broadcasting
-- [ ] Derinlik: Ortalama, varyans ve korelasyonu NumPy ile **formülünden** hesapla, pandas sonucuyla karşılaştır
+- [x] Essays veri setini notebook içinde indir
+- [x] Keşif: kaç deneme var, ortalama kaç kelime, her özellikte yüksek/düşük dengesi, özellikler arası korelasyon
+- [x] En az 2 grafik (metin uzunluğu dağılımı, etiket dengesi)
+- [x] Veriyi **%70 eğitim / %15 doğrulama / %15 test** olarak böl (seed 42) ve bölme indekslerini kaydet
+- [x] Etiketlerin nasıl ikiye bölündüğünü araştır ("yüksek/düşük" ayrımı ne kadar bilgi kaybettiriyor?)
+- [x] Derinlik: NumPy temeli. Dizi oluşturma, şekil (shape), vektör işlemleri, broadcasting
+- [x] Derinlik: Ortalama, varyans ve korelasyonu NumPy ile **formülünden** hesapla, pandas sonucuyla karşılaştır
 
 **Bitti kriteri:** Bölme dosyası kaydedildi, sonraki tüm notebook'lar aynı bölmeyi kullanacak.
 
