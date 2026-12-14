@@ -63,7 +63,7 @@ Notebook: `01_data_exploration.ipynb`
 - [x] Keşif: kaç deneme var, ortalama kaç kelime, her özellikte yüksek/düşük dengesi, özellikler arası korelasyon
 - [x] En az 2 grafik (metin uzunluğu dağılımı, etiket dengesi)
 - [x] Veriyi **%70 eğitim / %15 doğrulama / %15 test** olarak böl (seed 42) ve bölme indekslerini kaydet
-- [x] Etiketlerin nasıl ikiye bölündüğünü araştır ("yüksek/düşük" ayrımı ne kadar bilgi kaybettiriyor?)
+- [ ] Etiketlerin nasıl ikiye bölündüğünü araştır ("yüksek/düşük" ayrımı ne kadar bilgi kaybettiriyor?) _(kaynak doğrulaması A5'te)_
 - [x] Derinlik: NumPy temeli. Dizi oluşturma, şekil (shape), vektör işlemleri, broadcasting
 - [x] Derinlik: Ortalama, varyans ve korelasyonu NumPy ile **formülünden** hesapla, pandas sonucuyla karşılaştır
 
